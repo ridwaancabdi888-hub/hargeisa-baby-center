@@ -17,13 +17,15 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:auto;padding:0 22px}
 /* nav */
 header{position:sticky;top:0;z-index:50;background:rgba(255,248,251,.85);backdrop-filter:blur(12px);border-bottom:1px solid #f6d3e3}
-nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;color:var(--navy)}
 .badge{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--pink),var(--pink2),var(--sky),var(--pink));display:grid;place-items:center;padding:3px}
 .badge span{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--pink);font-size:.95rem;font-weight:800}
 .logo b{color:var(--pink)}
 .links{display:flex;gap:26px;font-weight:700}
 .links a:hover{color:var(--pink)}
+.menu-btn{display:none;width:46px;height:46px;border-radius:14px;border:2px solid #f6c6dc;background:#fff;color:var(--navy);cursor:pointer;place-items:center;flex-shrink:0}
+.menu-btn svg{display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;transition:.25s;border:0;cursor:pointer;font-size:1rem}
 .btn-wa{background:#25d366;color:#fff;box-shadow:0 10px 24px -8px #25d366}
 .btn-wa:hover{transform:translateY(-3px)}
@@ -108,15 +110,16 @@ footer{padding:40px 0;text-align:center;color:#8a83a3;font-size:.92rem}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .reveal{opacity:0;transform:translateY(30px);transition:.8s}
 .reveal.on{opacity:1;transform:none}
-@media(max-width:900px){.hero-grid,.winter{grid-template-columns:1fr}.cats,.branches,.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.links{display:none}.art{height:340px}.winter,.contact{padding:36px 24px}}
+@media(max-width:900px){.hero-grid,.winter{grid-template-columns:1fr}.cats,.branches,.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.links{display:none;position:absolute;top:72px;left:-22px;right:-22px;flex-direction:column;gap:0;background:#fff8fb;border-bottom:1px solid #f6d3e3;box-shadow:0 18px 30px -20px rgba(31,42,107,.45);padding:6px 22px 14px}.links.open{display:flex}.links a{padding:14px 4px;border-bottom:1px solid #fbe1ec}.links a:last-child{border-bottom:0}.menu-btn{display:grid}nav .nav-cta{margin-left:auto;margin-right:12px}.art{height:340px}.winter,.contact{padding:36px 24px}}
 @media(max-width:560px){.cats,.branches,.steps,.why{grid-template-columns:1fr}.stats{gap:20px}.nav-cta{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
   <a href="#" class="logo"><span class="badge"><span>HBC</span></span>Hargeisa <b>BABY</b> Center</a>
-  <div class="links"><a href="#alaabta">Alaabta</a><a href="#dhaxanta">Dhaxanta</a><a href="#sida">Sida loo dalbado</a><a href="#laamaha">Laamaha</a></div>
+  <div class="links" id="nav-links"><a href="#alaabta">Alaabta</a><a href="#dhaxanta">Dhaxanta</a><a href="#sida">Sida loo dalbado</a><a href="#laamaha">Laamaha</a></div>
   <a class="btn btn-wa nav-cta" href="https://wa.me/252636088889?text=Asc%20Hargeisa%20BABY%20Center%2C%20waxaan%20rabaa%20inaan%20dalbado" target="_blank">WhatsApp</a>
+  <button class="menu-btn" type="button" aria-label="Fur liiska bogga" aria-expanded="false" aria-controls="nav-links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </nav></div></header>
 
 <section class="hero"><div class="wrap hero-grid">
@@ -215,6 +218,13 @@ footer{padding:40px 0;text-align:center;color:#8a83a3;font-size:.92rem}
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const menuBtn=document.querySelector('.menu-btn'),navLinks=document.getElementById('nav-links');
+function setMenu(open){navLinks.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Xir liiska bogga':'Fur liiska bogga')}
+menuBtn.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navLinks.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+document.addEventListener('click',e=>{if(navLinks.classList.contains('open')&&!navLinks.contains(e.target)&&!menuBtn.contains(e.target))setMenu(false)});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 </script>
 </body>
 </html>
